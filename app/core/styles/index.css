@@ -25,3 +25,12 @@
 .description {
   @apply text-center;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  #feed-list-container li[aria-hidden="true"] {
+    /* Keep the row in the layout until the fade finishes. */
+    transition:
+      opacity 200ms,
+      display 200ms allow-discrete;
+  }
+}

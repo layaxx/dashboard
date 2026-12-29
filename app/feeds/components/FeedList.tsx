@@ -71,33 +71,32 @@ export const FeedList: FC<Props> = ({ mode, closeIfNecessary }) => {
             }}
           />
 
-          {feeds
-            .filter((feed) => feed.unreadCount || feed.id === activeFeedID || showAllFeeds)
-            .map(({ id, unreadCount, name, isActive }) => {
-              const isSelected = mode === FEED_MODE.RSS && activeFeedID === id
-              const title = isActive ? name : "[inactive] " + name
-              return (
-                <FeedListItem
-                  title={title}
-                  unreadCount={unreadCount}
-                  onClick={() => {
-                    if (isCrossPage) {
-                      router.push(Routes.FeedsRSSPage())
-                    }
-                    if (isSelected) {
-                      refetchItems()
-                      closeIfNecessary(isCrossPage)
-                    } else {
-                      localStorage.setItem(LOCALSTORAGE_FEEDID, JSON.stringify(id))
-                      setState((previous) => ({ ...previous, activeFeedID: id }))
-                      closeIfNecessary(isCrossPage)
-                    }
-                  }}
-                  key={id}
-                  isActive={isSelected}
-                />
-              )
-            })}
+          {feeds.map(({ id, unreadCount, name, isActive }) => {
+            const isSelected = mode === FEED_MODE.RSS && activeFeedID === id
+            const title = isActive ? name : "[inactive] " + name
+            return (
+              <FeedListItem
+                title={title}
+                unreadCount={unreadCount}
+                hidden={!unreadCount && id !== activeFeedID && !showAllFeeds}
+                onClick={() => {
+                  if (isCrossPage) {
+                    router.push(Routes.FeedsRSSPage())
+                  }
+                  if (isSelected) {
+                    refetchItems()
+                    closeIfNecessary(isCrossPage)
+                  } else {
+                    localStorage.setItem(LOCALSTORAGE_FEEDID, JSON.stringify(id))
+                    setState((previous) => ({ ...previous, activeFeedID: id }))
+                    closeIfNecessary(isCrossPage)
+                  }
+                }}
+                key={id}
+                isActive={isSelected}
+              />
+            )
+          })}
         </>
       )}
     </>

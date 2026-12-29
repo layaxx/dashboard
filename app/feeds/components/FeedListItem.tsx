@@ -44,16 +44,21 @@ type Props = {
   unreadCount?: number
   onClick: React.MouseEventHandler<HTMLLIElement>
   isActive: boolean
+  hidden?: boolean
   id?: string
 }
 
-const FeedListItem = ({ title, unreadCount, onClick, isActive, id }: Props) => {
+const FeedListItem = ({ title, unreadCount, onClick, isActive, hidden, id }: Props) => {
   const otherProps = id ? { id } : {}
   return (
     <FeedListItemWrapper
-      className={clsx(isActive && ["border-primary", "dark:border-purple-500"])}
+      className={clsx(
+        isActive && ["border-primary", "dark:border-purple-500"],
+        hidden && ["pointer-events-none", "hidden", "opacity-0"]
+      )}
+      aria-hidden={hidden}
       {...otherProps}
-      onClick={onClick}
+      onClick={hidden ? undefined : onClick}
     >
       <span className="grow">{title}</span>{" "}
       {unreadCount !== undefined && <FeedListItemBadge>{unreadCount}</FeedListItemBadge>}
